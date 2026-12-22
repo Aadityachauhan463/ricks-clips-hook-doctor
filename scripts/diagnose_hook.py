@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Ricks Clips Pre-Production Hook & Idea Poison Scanner (Zero-Dependency CLI)
-Catches 2K-view brand-safety tripwires, proper-noun/year homework, Crayon-Test
+Catches proper-noun/year homework, Crayon-Test
 abstractions, dual-number overload, title spoilers, missing skeptic quotes,
 moralizing endings, and >230 WPM speed traps BEFORE 3D production begins.
 
@@ -18,22 +18,9 @@ import re
 import sys
 from pathlib import Path
 
-# 1. Brand-Safety / 2K-View Seed-Pool Throttling Triggers (especially lethal in first 10s / 35 words)
-BRAND_SAFETY_CRITICAL = [
-    (r"\bsuicid(?:e|al)\b", "Self-harm keyword ('suicide') trips YouTube Shorts automated safety throttling—even in idioms like 'financial suicide'."),
-    (r"\bhitler\b|\bnazi(?:s)?\b|\bswastika\b|\bss\s+officer\b", "Hate-figure/symbol ('Hitler'/'Nazi') in Shorts triggers Limited-Distribution seed-pool caps. Use 'the enemy general'."),
-    (r"\billegal\s+to\s+sell\s+the\s+drug\b|\bsell(?:ing)?\s+(?:illegal\s+)?drugs\b|\bcocaine\b|\bheroin\b|\bmeth\b|\bfentanyl\b", "Illicit drug-sale phrasing in opening seconds trips brand-safety classifiers. Use 'banned medicine' or 'life-saving pills'."),
-    (r"\brape(?:d)?\b|\bsex(?:ual)?\s+assault\b|\bpedophil|\bchild\s+abuse\b", "Severe safety-classifier restriction trigger."),
-    (r"\bterrorist(?:s)?\b|\bmass\s+shooting\b|\bschool\s+shooting\b|\bbehead(?:ed|ing)?\b", "Graphic violence/extremism restriction trigger."),
-]
-
-BRAND_SAFETY_MODERATE = [
-    (r"\bdead\s+man'?s\b|\bdead\s+body\b|\bcorpse\b|\bmurder(?:ed)?\b", "Macabre death term in Sentence 1—safe ONLY if framed clearly as historical burial/mystery without real-world hate/terror figures."),
-]
-
-# 2. Abstract / Un-Drawable Nouns that fail the 3-Second Crayon Test when dominating Sentence 1
+# 1. Abstract / Un-Drawable Nouns that fail the 3-Second Crayon Test when dominating Sentence 1
 ABSTRACT_HOOK_NOUNS = {
-    "suicide", "membership", "memberships", "economy", "economic", "inflation",
+    "membership", "memberships", "economy", "economic", "inflation",
     "policy", "policies", "regulation", "regulations", "industry", "turnover",
     "productivity", "efficiency", "strategy", "corporation", "corporations",
     "algorithm", "statistics", "probability", "phenomenon", "paradox",
@@ -194,7 +181,6 @@ def diagnose_single(raw: str) -> dict:
     s1 = all_sents[0] if all_sents else body
     s2 = all_sents[1] if len(all_sents) > 1 else ""
     opening_two = (s1 + " " + s2).strip()
-    opening_with_title = (title + " " + opening_two).strip()
     final_sent = all_sents[-1] if all_sents else ""
 
     all_words = re.findall(r"[A-Za-z0-9']+", body)
@@ -218,26 +204,11 @@ def diagnose_single(raw: str) -> dict:
     warnings = []
     cures = []
 
-    # 1. Brand-Safety / 2K-Jail Tripwires
-    for pat, msg in BRAND_SAFETY_CRITICAL:
-        if re.search(pat, opening_with_title, flags=re.I):
-            score -= 35
-            critical_poisons.append(f"[POISON 1 — 0-10s BRAND-SAFETY 2K-JAIL TRIGGER] {msg}")
-            cures.append("Strip sensitive safety-classifier trigger words/symbols from the Title and first 2 sentences immediately.")
-        elif re.search(pat, body, flags=re.I):
-            score -= 20
-            critical_poisons.append(f"[POISON 1 — BODY BRAND-SAFETY TRIGGER] {msg}")
-            cures.append("Replace brand-safety trigger word in body with clean neutral phrasing ('the enemy general', 'went broke').")
-
-    for pat, msg in BRAND_SAFETY_MODERATE:
-        if re.search(pat, opening_with_title, flags=re.I):
-            warnings.append(f"[CAUTION — MACABRE HOOK TERM] {msg}")
-
-    # 2. Proper-Noun & Year Homework in Sentences 1-2
+    # 1. Proper-Noun & Year Homework in Sentences 1-2
     years_open, proper_open = find_proper_nouns_and_years(opening_two)
     if years_open:
         score -= 18
-        critical_poisons.append(f"[POISON 3 — YEAR IN HOOK] Found 4-digit year(s) {years_open} in Sentences 1-2 (0/35 Ricks Clips scripts do this).")
+        critical_poisons.append(f"[POISON 2 — YEAR IN HOOK] Found 4-digit year(s) {years_open} in Sentences 1-2 (0/35 Ricks Clips scripts do this).")
         cures.append(f"Delete year {years_open} from audio; put it silently on a background wall calendar or plaque.")
     if proper_open:
         # Allow Japan / New York / Tokyo / Earth (used in corpus), penalize biography/agency/history names
@@ -246,18 +217,18 @@ def diagnose_single(raw: str) -> dict:
         if bad_proper:
             penalty = min(22, 8 * len(bad_proper))
             score -= penalty
-            critical_poisons.append(f"[POISON 3 — PROPER-NOUN HOMEWORK IN HOOK] Found {bad_proper} in Sentences 1-2.")
+            critical_poisons.append(f"[POISON 2 — PROPER-NOUN HOMEWORK IN HOOK] Found {bad_proper} in Sentences 1-2.")
             cures.append(f"Anonymize {bad_proper} into 'he', 'this hospital', 'federal agents', 'the enemy general', or 'every rival factory'.")
 
-    # 3. Weak Hook Starter & Hook Length / Syllable / Number Clutter
+    # 2. Weak Hook Starter & Hook Length / Syllable / Number Clutter
     for pat, msg in WEAK_HOOK_STARTERS:
         if re.search(pat, s1.lower()):
             score -= 20
-            critical_poisons.append(f"[POISON 5 — WEAK HOOK OPENER] {msg}")
+            critical_poisons.append(f"[POISON 4 — WEAK HOOK OPENER] {msg}")
 
     if s1_wc > 23:
         score -= 12
-        critical_poisons.append(f"[POISON 5 — HOOK BLOAT] Sentence 1 is {s1_wc} words (target 9-19w, corpus median 15w).")
+        critical_poisons.append(f"[POISON 4 — HOOK BLOAT] Sentence 1 is {s1_wc} words (target 9-19w, corpus median 15w).")
         cures.append("Trim Sentence 1 down to ~14-16 punchy words.")
     elif s1_wc < 6:
         score -= 10
@@ -270,16 +241,16 @@ def diagnose_single(raw: str) -> dict:
 
     if len(s1_numbers) >= 3 or (len(s1_numbers) == 2 and not re.search(r"\b10 and two\b|\bone.*one\b", s1.lower())):
         score -= 8
-        warnings.append(f"[POISON 5 — DUAL-NUMBER OVERLOAD] Sentence 1 juggles multiple numbers {s1_numbers} at once.")
+        warnings.append(f"[POISON 4 — DUAL-NUMBER OVERLOAD] Sentence 1 juggles multiple numbers {s1_numbers} at once.")
         cures.append("Keep ONLY the single most shocking number in Sentence 1 so working memory locks onto it.")
 
-    # 4. 3-Second Crayon Tangibility Check
+    # 3. 3-Second Crayon Tangibility Check
     s1_lower_set = {w.lower() for w in s1_alpha}
     abstract_hits = sorted(s1_lower_set & ABSTRACT_HOOK_NOUNS)
     crayon_hits = sorted(s1_lower_set & CONCRETE_CRAYON_CUES)
     if abstract_hits and not crayon_hits:
         score -= 18
-        critical_poisons.append(f"[POISON 4 — FAILED 3-SECOND CRAYON TEST] Abstract hook words {abstract_hits} with zero tangible physical props.")
+        critical_poisons.append(f"[POISON 3 — FAILED 3-SECOND CRAYON TEST] Abstract hook words {abstract_hits} with zero tangible physical props.")
         cures.append("Anchor Sentence 1 on a concrete physical object + hand action a 10-year-old can draw in 3 seconds.")
     elif not crayon_hits:
         score -= 10
@@ -288,7 +259,7 @@ def diagnose_single(raw: str) -> dict:
         score -= 6
         warnings.append(f"[ABSTRACT FRICTION IN HOOK] Abstract term(s) {abstract_hits} dilute physical imagery in Sentence 1.")
 
-    # 5. Title Twist-Spoiler Check (when full script + title provided)
+    # 4. Title Twist-Spoiler Check (when full script + title provided)
     if title and not is_hook_only and len(paragraphs) >= 2:
         act3_text = paragraphs[-1].lower()
         act1_text = paragraphs[0].lower()
@@ -300,10 +271,10 @@ def diagnose_single(raw: str) -> dict:
         leaked = [t for t in title_tokens if t in act3_text and t not in act1_text]
         if leaked and has_mid_mystery:
             score -= 10
-            warnings.append(f"[POISON 6 — TITLE SPOILS ACT-3 TWIST] Title word(s) {leaked} reveal Act-3's secret before the midpoint mystery lands.")
+            warnings.append(f"[POISON 5 — TITLE SPOILS ACT-3 TWIST] Title word(s) {leaked} reveal Act-3's secret before the midpoint mystery lands.")
             cures.append(f"Remove {leaked} from the # Title; name the bizarre Act-1 setup instead.")
 
-    # 6. Full-Script Checks (Quotes, Banned AI Words, Moralizing Endings, WPM Clock)
+    # 5. Full-Script Checks (Quotes, Banned AI Words, Moralizing Endings, WPM Clock)
     quotes = re.findall(r'"([^"]+)"', body)
     found_banned = sorted({w.lower() for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)?", body)} & BANNED_AI_WORDS)
     if found_banned:
@@ -313,20 +284,20 @@ def diagnose_single(raw: str) -> dict:
     if not is_hook_only:
         if len(quotes) == 0:
             score -= 10
-            warnings.append("[POISON 7 — ZERO SKEPTIC QUOTES] Script has 0 spoken character quotes—risks sounding like a dry narrator essay (like V1-V3).")
+            warnings.append("[POISON 6 — ZERO SKEPTIC QUOTES] Script has 0 spoken character quotes—risks sounding like a dry narrator essay (like V1-V3).")
             cures.append("Add a punchy 4-to-9-word mocking skeptic jab in Act 1 ('Are you insane?', 'We're starving and you're feeding them?').")
 
         for pat, msg in WEAK_OUTRO_PATTERNS:
             if re.search(pat, final_sent.lower()):
                 score -= 12
-                critical_poisons.append(f"[POISON 8 — WEAK MORAL/DOCUMENTARY ENDING] {msg}")
+                critical_poisons.append(f"[POISON 7 — WEAK MORAL/DOCUMENTARY ENDING] {msg}")
                 cures.append("Delete the final moralizing sentence and cut at 0.0s on the physical climax beat.")
 
         # Chronological double-action warning (heuristic: 'threw/killed/destroyed' in S1 + 'locks herself/an hour/before' in P2)
         if len(paragraphs) >= 2:
             if re.search(r"\b(?:threw|tossed|blew up|sank)\b", s1.lower()) and re.search(r"\b(?:for an hour|locks herself|locks himself|first he had to|before throwing)\b", paragraphs[1].lower()):
                 score -= 8
-                warnings.append("[POISON 8 — TIMELINE BACKTRACK RISK] Sentence 1 shows the climax throw/blast, then Paragraph 2 rewinds to preparation—can cause double-action confusion at 00:00 (like V5 Siege Pig).")
+                warnings.append("[POISON 7 — TIMELINE BACKTRACK RISK] Sentence 1 shows the climax throw/blast, then Paragraph 2 rewinds to preparation—can cause double-action confusion at 00:00 (like V5 Siege Pig).")
                 cures.append("Hook on the bizarre preparation ('fed their last sack of wheat to a pig—and shoved it off the wall') so visual action moves strictly forward.")
 
     score = max(0, min(100, score))
