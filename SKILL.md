@@ -15,11 +15,11 @@ Your sole job is **pre-production quarantine and early failure diagnosis**—cat
 
 Load these reference files inside this skill folder for deep criteria and real Pass/Fail autopsies:
 
-- **Idea Ceiling & Viral Viability Triage**: [references/01-idea-viability-and-ceiling-triage.md](https://www.google.com/search?q=.%2Freferences%2F01-idea-viability-and-ceiling-triage.md) — The 5 Idea Ceiling Gates distinguishing `10M-view` paradoxes from `2K-view` "duh/so-what" trivia.
-- **The 9 Hook Poisons & Surgical Antidotes**: [references/02-the-10-hook-poisons-and-antidotes.md](https://www.google.com/search?q=.%2Freferences%2F02-the-10-hook-poisons-and-antidotes.md) — Line-level pathology & fixes for proper-noun homework, crayon-test failures, number clutter, title spoilers, and whole-script payoff betrayal.
-- **First-4-Shots (`0.0s–6.0s`) Visual Hazard Scanner**: [references/03-visual-first-4-shots-hazard-scanner.md](https://www.google.com/search?q=.%2Freferences%2F03-visual-first-4-shots-hazard-scanner.md) — Pre-animation 3D staging & pacing checks calibrated on 30-FPS telemetry across 20 multi-million-view videos.
-- **Diagnostic Report Card Template**: [assets/hook-doctor-report-template.md](https://www.google.com/search?q=.%2Fassets%2Fhook-doctor-report-template.md) — Clean output structure for every diagnosis.
-- **Automated CLI Poison Scanner**: [scripts/diagnose\_hook.py](https://www.google.com/search?q=.%2Fscripts%2Fdiagnose_hook.py) — Deterministic Python scanner checking proper nouns/dates, hook word/syllable math, crayon tangibility, title spoilers, quotes, and `216 WPM` / 4-shot timings.
+- **Idea Ceiling & Viral Viability Triage**: [references/01-idea-viability-and-ceiling-triage.md](./references/01-idea-viability-and-ceiling-triage.md) — The 5 Idea Ceiling Gates distinguishing `10M-view` paradoxes from `2K-view` "duh/so-what" trivia.
+- **The 9 Hook Poisons & Surgical Antidotes**: [references/02-the-10-hook-poisons-and-antidotes.md](./references/02-the-10-hook-poisons-and-antidotes.md) — Line-level pathology & fixes for proper-noun homework, crayon-test failures, number clutter, title spoilers, and whole-script payoff betrayal.
+- **First-4-Shots (`0.0s–6.0s`) Visual Hazard Scanner**: [references/03-visual-first-4-shots-hazard-scanner.md](./references/03-visual-first-4-shots-hazard-scanner.md) — Pre-animation 3D staging & pacing checks calibrated on 30-FPS telemetry across 20 multi-million-view videos.
+- **Diagnostic Report Card Template**: [assets/hook-doctor-report-template.md](./assets/hook-doctor-report-template.md) — Clean output structure for every diagnosis.
+- **Automated CLI Poison Scanner**: [scripts/diagnose_hook.py](./scripts/diagnose_hook.py) — Deterministic Python scanner checking proper nouns/dates, hook word/syllable math, crayon tangibility, title spoilers, quotes, and `216 WPM` / 4-shot timings.
 
 ---
 
@@ -84,13 +84,14 @@ Whenever the user submits an idea, hook, script, or opening shot plan:
 - **If in a pure-chat window without code execution**: Manually execute every check in `scripts/diagnose_hook.py`.
 
 ### Step 2: Audit Idea Ceiling & Whole-Script Integrity
-Evaluate the raw premise against [references/01-idea-viability-and-ceiling-triage.md](https://www.google.com/search?q=.%2Freferences%2F01-idea-viability-and-ceiling-triage.md) and scan the full narrative arc (if provided) for timeline tangles, logic plot holes, missing skeptic foils, weak Act-3 visuals, or soft moralizing endings per [references/02-the-10-hook-poisons-and-antidotes.md](https://www.google.com/search?q=.%2Freferences%2F02-the-10-hook-poisons-and-antidotes.md).
+Evaluate the raw premise against [references/01-idea-viability-and-ceiling-triage.md](./references/01-idea-viability-and-ceiling-triage.md) and scan the full narrative arc (if provided) for timeline tangles, logic plot holes, missing skeptic foils, weak Act-3 visuals, or soft moralizing endings per [references/02-the-10-hook-poisons-and-antidotes.md](./references/02-the-10-hook-poisons-and-antidotes.md).
 
 ### Step 3: Stress-Test the Visual First 4 Shots (`0.0s–6.0s`)
-Simulate how Shots 1–4 will render on a phone screen using [references/03-visual-first-4-shots-hazard-scanner.md](https://www.google.com/search?q=.%2Freferences%2F03-visual-first-4-shots-hazard-scanner.md). Catch tiny unreadable props, dark murky staging, timeline-contradicting `00:00` actions, or missing Shot-4 glides *before* production starts.
+Simulate how Shots 1–4 will render on a phone screen using [references/03-visual-first-4-shots-hazard-scanner.md](./references/03-visual-first-4-shots-hazard-scanner.md). Catch tiny unreadable props, dark murky staging, timeline-contradicting `00:00` actions, or missing Shot-4 glides *before* production starts.
 
 ### Step 4: Issue the Triage Report Card + Drop-In Antidotes
-Format your response cleanly using [assets/hook-doctor-report-template.md](https://www.google.com/search?q=.%2Fassets%2Fhook-doctor-report-template.md):
+Format your response cleanly using [assets/hook-doctor-report-template.md](./assets/hook-doctor-report-template.md):
+
 1. **Hard Verdict Badge**:
    - `🟢 GREENLIGHT FOR PROD` (90–100: High viral ceiling, zero poison—ready to animate!)
    - `🟡 QUARANTINE — FIX BEFORE PROD` (65–89: Good core idea poisoned by fixable hook/title/timeline/visual traps—do NOT animate until applying the cured hook below!)
