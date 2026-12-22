@@ -14,7 +14,6 @@ Use this exact, zero-fluff diagnostic structure on every evaluation so poisoned 
 ---
 
 ## 2. Poison Scan (Symptoms Caught Early)
-- **Brand-Safety / 2K-Jail Check (`0–10s`)**: [CLEAN ✅ | ❌ CRITICAL TRIGGER: exact word/visual + why YouTube throttles it]
 - **Spoken Hook Pathology (Sentences 1–2)**:
   - [Exact symptom #1: e.g., Proper nouns/years, abstract noun failing Crayon Test, dual-number overload, >20w bloat, missing Past->Present glide]
   - [Exact symptom #2]
@@ -30,7 +29,7 @@ Use this exact, zero-fluff diagnostic structure on every evaluation so poisoned 
 - **Cured Non-Spoiling Title**: `# [4–8 Word Curiosity-Gap Title With Zero Act-3 Spoilers]`
 
 ### Option A — [Primary Recommended Fix: e.g., Bizarre Past-Tense Action + Foil Jab]
-> "[Cured Sentence 1 (`12–17w`, Past Tense, 1 Crayon Prop, 0 Proper Nouns, 0 Triggers).] [Cured Sentence 2 (`You see,` Stakes Lock or `<=10w` Skeptic Quote in Live Present Tense).]"
+> "[Cured Sentence 1 (`12–17w`, Past Tense, 1 Crayon Prop, 0 Proper Nouns).] [Cured Sentence 2 (`You see,` Stakes Lock or `<=10w` Skeptic Quote in Live Present Tense).]"
 
 ### Option B — [Lethal / Reversed Conditional Angle]
 > "[Cured `If/When` Hook (`12–17w`).] [Cured Sentence-2 Lock in Live Present Tense.]"
